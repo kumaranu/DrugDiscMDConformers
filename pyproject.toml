@@ -125,7 +125,7 @@ lint.ignore = [
   "ISC001",   # single-line-implicit-string-concatenation
   "PERF203",  # try-except-in-loop
   "PLR",    # Design related pylint codes
-  "PT004",  # Fixture does not return anything
+  "PT001",  # pytest-fixture-incorrect-parentheses-style (stylistic, not functional)
   "PT011",  # pytest.raises
   "PT012",  # pytest.raises
   "RET505", # Unnecessary `elif` after `return`
