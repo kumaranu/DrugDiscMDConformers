@@ -1,73 +1,55 @@
 # Quick Start Guide
 
-Get started with DrugDiscMDConformers in just a few steps.
+Get started with DrugDiscMDConformers quickly.
 
 ## Basic Usage
 
-### 1. Prepare Your Input
+### 1. Prepare Input
 
-Create a SMILES file with one SMILES string per line:
+Create a SMILES file (`drug.smi`):
 
 ```
-smiles_string drug_name
-CC(=O)Oc1ccccc1C(=O)O aspirin
+CC(=O)Oc1ccccc1C(=O)O
 ```
 
-Save this as `DRUG_CODE.smi` (e.g., `ASPIRIN.smi`).
-
-### 2. Run Conformer Generation
+### 2. Generate Conformers
 
 ```python
 from DrugDiscMDConformers.workflow import main_workflow
 
-# Generate conformers for a drug
-main_workflow(protein_code="ASPIRIN", conformers_file="ASPIRIN.smi", n_conformers=50)
+# Generate conformers
+main_workflow(protein_code="DRUG1", conformers_file="drug.smi", n_conformers=50)
 ```
 
-Or from the command line:
+Or from command line:
 
 ```bash
-python -m DrugDiscMDConformers.workflow ASPIRIN ASPIRIN.smi 50
+python -m DrugDiscMDConformers.workflow DRUG1 drug.smi 50
 ```
 
-### 3. Access Generated Files
+### 3. Access Results
 
-The workflow creates the following directory structure:
+Generated files are in `molecular_files/`:
 
 ```
 molecular_files/
 ├── rdkit_conformers/
 │   ├── conf_0001/
-│   │   ├── conf_0001.xyz
-│   │   └── conf_0001.log
+│   │   └── conf_0001.xyz
 │   ├── conf_0002/
-│   │   └── ...
+│   │   └── conf_0002.xyz
 │   └── ...
 ├── all_energies.txt
-├── sorted_energies.txt
-├── all_energies_sol.txt
-└── sorted_sol_energies.txt
+└── sorted_energies.txt
 ```
 
 ## Advanced Usage
 
-### Generate Conformers with Custom Parameters
-
-```python
-from DrugDiscMDConformers.confgen_rdkit import confgen
-
-# Generate conformers with specific settings
-conformers = confgen(
-    smiles="CC(=O)Oc1ccccc1C(=O)O", name="aspirin", num_conformers=100, num_threads=4
-)
-```
-
-### Optimize Conformers with CREST
+### Optimize with CREST
 
 ```python
 from DrugDiscMDConformers.crest_conformers import optimize_and_sample_conformers
 
-# Optimize and sample conformers
 output_dir = optimize_and_sample_conformers(
     input_xyz="conf_0001.xyz", is_solvated=False, num_threads=4
 )
@@ -78,31 +60,17 @@ output_dir = optimize_and_sample_conformers(
 ```python
 from DrugDiscMDConformers.getEnergy import get_energy
 
-# Extract energies from optimization logs
 energies = get_energy(n_conformers=50, is_solvated=False)
 print(energies)
 ```
 
-## Working with SLURM
+## Batch Processing
 
-For large-scale calculations, submit jobs using SLURM:
-
-```python
-from DrugDiscMDConformers.workflow import submit_slurm_jobs
-
-# Submit SLURM batch jobs
-submit_slurm_jobs(n_conformers=1000, batch_size=500)
-```
-
-You'll need to provide template files:
-- `run.slurm` - Template for gas-phase calculations
-- `sol_run.slurm` - Template for solvated calculations
+For large numbers of conformers, use SLURM job scheduling.
 
 See the [SLURM Guide](../guides/slurm.md) for details.
 
 ## Example Workflow
-
-Here's a complete example:
 
 ```python
 from DrugDiscMDConformers.workflow import (
@@ -112,20 +80,17 @@ from DrugDiscMDConformers.workflow import (
 )
 
 # Step 1: Generate conformers
-main_workflow(protein_code="DRUG1", conformers_file="DRUG1.smi", n_conformers=500)
+main_workflow("DRUG1", "drug.smi", n_conformers=500)
 
-# Step 2: Submit SLURM jobs for optimization
+# Step 2: Submit SLURM jobs (optional)
 submit_slurm_jobs(n_conformers=500)
 
-# Step 3: Extract and sort energies
+# Step 3: Extract energies
 extract_and_sort_energies(n_conformers=500)
-
-print("Workflow complete! Check sorted_energies.txt for results.")
 ```
 
 ## Next Steps
 
-- Read the [Full API Reference](../reference/index.md) for all available functions
-- Check out the [Configuration Guide](../guides/configuration.md)
-- For large-scale runs, see the [SLURM Guide](../guides/slurm.md)
-- Contribute to the project on [GitHub](https://github.com/kumaranu/DrugDiscMDConformers)
+- Read [Installation Guide](../installation/install.md) for setup
+- Check [SLURM Guide](../guides/slurm.md) for batch processing
+- Explore the [API Reference](../reference/) for all functions

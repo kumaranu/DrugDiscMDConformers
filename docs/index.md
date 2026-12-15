@@ -1,62 +1,54 @@
 # DrugDiscMDConformers
 
-A Python package for generating molecular conformers using SMILES for drug discovery applications.
+A Python package for generating and optimizing molecular conformers using SMILES for drug discovery applications.
 
 ## Overview
 
-**DrugDiscMDConformers** is a comprehensive toolkit for molecular conformer generation and optimization, designed to streamline drug discovery workflows. It combines RDKit for conformer generation with xtb and CREST for geometry optimization and conformer sampling.
+**DrugDiscMDConformers** is a toolkit for molecular conformer generation, optimization, and analysis. It combines RDKit for initial conformer generation with xtb and CREST for geometry optimization and conformer sampling.
 
-### Key Features
+## Key Features
 
-- **SMILES-based Conformer Generation**: Generate multiple conformers from SMILES strings using RDKit
-- **Geometry Optimization**: Optimize conformers using xtb with both gas-phase and solvated models
-- **Conformer Sampling**: Use CREST to explore conformational space
-- **Batch Processing**: Efficient SLURM-based job submission for large-scale calculations
-- **Energy Extraction**: Automated energy extraction and conformer ranking
+- **SMILES-based Conformer Generation** - Generate multiple 3D conformers from SMILES strings
+- **Geometry Optimization** - Optimize conformers using xtb with gas-phase and solvated models
+- **Conformer Sampling** - Explore conformational space using CREST
+- **Batch Processing** - Efficient SLURM-based job submission for large calculations
+- **Energy Extraction** - Automated energy extraction and conformer ranking
 
 ## Quick Start
 
-```bash
-# Install the package
-pip install DrugDiscMDConformers
+1. **Install dependencies** (see [Installation](installation/install.md))
 
-# Generate conformers from a SMILES file
-python -m DrugDiscMDConformers.main <protein_code>
+2. **Prepare input** - Create a SMILES file:
+```
+CC(=O)Oc1ccccc1C(=O)O
 ```
 
-## Workflow
+3. **Generate conformers**:
+```python
+from DrugDiscMDConformers.workflow import main_workflow
 
-1. **Conformer Generation** - Create multiple 3D conformers from SMILES
-2. **File Organization** - Organize conformers into molecular_files structure
-3. **Geometry Optimization** - Optimize each conformer using xtb
-4. **Energy Calculations** - Calculate energies for solvated and gas-phase structures
-5. **Conformer Ranking** - Sort conformers by energy and extract top conformations
+main_workflow(protein_code="DRUG1", conformers_file="drug.smi", n_conformers=50)
+```
 
 ## Documentation
 
 - [Installation Guide](installation/install.md) - Setup and dependencies
-- [Getting Started](getting_started/quickstart.md) - Basic usage examples
-- [API Reference](reference/) - Complete API documentation
-- [Contributing](contributing.md) - How to contribute to the project
-- [License](license.md) - License information
-- [Changelog](changelog.md) - Version history
+- [Quick Start](getting_started/quickstart.md) - Basic usage and examples
+- [SLURM Guide](guides/slurm.md) - Large-scale batch job processing
+- [Contributing](contributing.md) - How to contribute
+- [License](license.md) - MIT License
 
-## Citation
+## Workflow
 
-If you use this package in your research, please cite:
-
-```bibtex
-@software{drugedmolconformers,
-  title={DrugDiscMDConformers},
-  author={Kumar, Anup},
-  url={https://github.com/kumaranu/DrugDiscMDConformers},
-  year={2024}
-}
-```
+1. Generate multiple 3D conformers from SMILES
+2. Organize files into molecular_files directory structure
+3. Optimize each conformer using xtb
+4. Calculate energies (solvated and gas-phase)
+5. Rank conformers by energy
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](../LICENSE.md) file for details.
+This project is licensed under the MIT License - see [LICENSE](../LICENSE.md) for details.
 
 ## Author
 

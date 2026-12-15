@@ -1,40 +1,18 @@
 # Installation
 
-## Requirements
+## Prerequisites
 
 - Python 3.9 or higher
+- Git
 - pip or conda
 
-### External Dependencies
+### Required External Tools
 
-The package uses several external tools that must be installed separately:
+The package depends on these external tools:
 
-- **RDKit**: For molecular structure handling and conformer generation
-- **xtb**: For geometry optimization (xTB method)
-- **CREST**: For conformer sampling and exploration
-- **SLURM** (optional): For large-scale job scheduling
-
-## Installation Steps
-
-### 1. Install via pip
-
-```bash
-pip install DrugDiscMDConformers
-```
-
-### 2. Install via conda
-
-```bash
-conda install -c conda-forge drugedmolconformers
-```
-
-### 3. Install from Source
-
-```bash
-git clone https://github.com/kumaranu/DrugDiscMDConformers.git
-cd DrugDiscMDConformers
-pip install -e .
-```
+- **RDKit** - Molecular structure handling and conformer generation
+- **xtb** - Geometry optimization
+- **CREST** - Conformer sampling
 
 ## Installing External Dependencies
 
@@ -63,16 +41,36 @@ sudo apt-get install xtb
 ```bash
 # Using conda (recommended)
 conda install -c conda-forge crest
+```
 
-# Build from source
-git clone https://github.com/crest-lab/crest.git
-cd crest
-./build.sh
+## Installing DrugDiscMDConformers
+
+### From Source (Recommended)
+
+```bash
+# Clone the repository
+git clone https://github.com/kumaranu/DrugDiscMDConformers.git
+cd DrugDiscMDConformers
+
+# Install in development mode
+pip install -e .
+```
+
+### Development Installation
+
+For development work, install with additional tools:
+
+```bash
+git clone https://github.com/kumaranu/DrugDiscMDConformers.git
+cd DrugDiscMDConformers
+
+# Install with dev dependencies (testing, linting)
+pip install -e ".[dev]"
 ```
 
 ## Verifying Installation
 
-To verify that the package is correctly installed:
+Verify the package is installed:
 
 ```python
 import DrugDiscMDConformers
@@ -80,7 +78,7 @@ import DrugDiscMDConformers
 print(DrugDiscMDConformers.__version__)
 ```
 
-To verify external dependencies are available:
+Verify external tools are available:
 
 ```bash
 rdkit-config
@@ -88,23 +86,11 @@ xtb --version
 crest --help
 ```
 
-## Development Installation
-
-For development, install with additional dependencies:
-
-```bash
-git clone https://github.com/kumaranu/DrugDiscMDConformers.git
-cd DrugDiscMDConformers
-pip install -e ".[dev]"
-```
-
-This includes testing and documentation tools.
-
 ## Troubleshooting
 
 ### RDKit Installation Issues
 
-If you encounter issues with RDKit, try using conda:
+If installing via pip fails, use conda:
 
 ```bash
 conda install -c conda-forge rdkit
@@ -112,17 +98,17 @@ conda install -c conda-forge rdkit
 
 ### xtb Not Found
 
-Make sure xtb is in your PATH:
+Ensure xtb is in your PATH:
 
 ```bash
 which xtb
 ```
 
-If not found, add the installation directory to your PATH or install via conda/apt.
+If not found, reinstall via conda or add installation directory to PATH.
 
 ### CREST Not Found
 
-Similar to xtb, ensure CREST is in your PATH. Using conda is the easiest way to handle PATH issues:
+Install via conda for easiest PATH handling:
 
 ```bash
 conda install -c conda-forge crest
@@ -130,4 +116,4 @@ conda install -c conda-forge crest
 
 ## Next Steps
 
-After installation, check out the [Quick Start Guide](../getting_started/quickstart.md) to get started with the package.
+After installation, check out the [Quick Start Guide](../getting_started/quickstart.md).
