@@ -65,5 +65,3 @@ cd molecular_files
   cd ..
 cd ..
 conda deactivate
-
-

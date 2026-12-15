@@ -9,7 +9,18 @@ def test_format_conformer_index() -> None:
     """Test formatting conformer indices to 4-digit strings."""
     # Test the formatting pattern used throughout codebase
     nums = [f"{i:04d}" for i in range(10)]
-    expected = ["0000", "0001", "0002", "0003", "0004", "0005", "0006", "0007", "0008", "0009"]
+    expected = [
+        "0000",
+        "0001",
+        "0002",
+        "0003",
+        "0004",
+        "0005",
+        "0006",
+        "0007",
+        "0008",
+        "0009",
+    ]
     assert nums == expected
 
 
@@ -146,4 +157,3 @@ def test_command_solvated_construction() -> None:
     command = f"xtb conf_{conf_num}.xyz --ohess -P 1 --gfn 2 --alpb water > conf_{conf_num}.log"
     expected = "xtb conf_0001.xyz --ohess -P 1 --gfn 2 --alpb water > conf_0001.log"
     assert command == expected
-

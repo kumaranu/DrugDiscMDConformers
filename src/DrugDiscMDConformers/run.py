@@ -14,6 +14,7 @@ from multiprocessing import Pool
 
 num1, num2 = int(sys.argv[1]), int(sys.argv[2])
 
+
 def e1(i):
     ######################################################################
     #                                                                    #
@@ -24,13 +25,13 @@ def e1(i):
     os.system(f"xtb conf_{i}.xyz --opt -P 1 --gfn 2 > conf_{i}.log")
     os.chdir("../../../")
 
+
 if __name__ == "__main__":
     os.chdir("molecular_files")
     os.chdir("rdkit_conformers")
     v = [f"{i:04d}" for i in range(num1, num2)]
-    #Generating a pool of 46 parallel processes below due to the limit of 48 cores on the computing machine used
+    # Generating a pool of 46 parallel processes below due to the limit of 48 cores on the computing machine used
     with Pool(46) as p:
         p.map(e1, v)
     os.chdir("../../../")
     os.chdir("../../../")
-

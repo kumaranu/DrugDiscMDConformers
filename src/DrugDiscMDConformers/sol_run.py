@@ -34,7 +34,9 @@ def run_solvated_optimization(num1: int, num2: int) -> None:
         v: list[str] = [f"{i:04d}" for i in range(num1, num2)]
 
         # Generating a pool of parallel processes
-        with Pool(46) as p:  # Using 46 processes due to the limit of 48 cores on the computing machine
+        with (
+            Pool(46) as p
+        ):  # Using 46 processes due to the limit of 48 cores on the computing machine
             p.map(e2, v)
         os.chdir("../../../")
         os.chdir("../../../")

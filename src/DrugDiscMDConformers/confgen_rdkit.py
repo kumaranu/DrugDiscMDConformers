@@ -15,7 +15,10 @@ from rdkit.Chem import AllChem, rdDistGeom
                                             The default argument is 'MMFF94s'
 """
 
-def confgen(smiles: str, outputFile: str, numconf: int, mmTheory: str = "MMFF94s") -> None:
+
+def confgen(
+    smiles: str, outputFile: str, numconf: int, mmTheory: str = "MMFF94s"
+) -> None:
     """Generate molecular conformers from SMILES string.
 
     Args:
@@ -33,4 +36,3 @@ def confgen(smiles: str, outputFile: str, numconf: int, mmTheory: str = "MMFF94s
     for cid in cids:
         w.write(mol, confId=cid)
     w.close()
-

@@ -25,5 +25,3 @@ cd dirSlurms
     set i = $j
   end
 cd ..
-
-
