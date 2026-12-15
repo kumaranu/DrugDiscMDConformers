@@ -1,44 +1,29 @@
-"""Extract energies from solvated xtb calculations."""
+"""Extract energies from solvated xtb calculations.
+
+This module is deprecated. Use getEnergy.py with is_solvated=True instead.
+"""
 
 from __future__ import annotations
 
 import os
-import re
 import sys
 from pathlib import Path
+
+from .getEnergy import get_energy
 
 
 def get_energy_sol(n_conformers: int) -> list[str]:
     """Extract energies from solvated conformer log files.
+
+    Deprecated: Use get_energy(n_conformers, is_solvated=True) instead.
 
     Args:
         n_conformers: Number of conformers to process.
 
     Returns:
         List of "conformer_id energy" strings.
-
-    Raises:
-        FileNotFoundError: If conformer log files not found.
     """
-    energies = []
-    conformer_indices = [f"{i:04d}" for i in range(n_conformers)]
-
-    for num in conformer_indices:
-        log_file = Path(f"sol_conf_{num}") / f"conf_{num}.log"
-        if not log_file.exists():
-            continue
-
-        try:
-            with log_file.open() as f:
-                content = f.read()
-
-            energy_matches = re.findall(r"TOTAL ENERGY\s+(\S+)\s+\S+\s+\S+", content)
-            if energy_matches:
-                energies.append(f"{num} {energy_matches[0]}")
-        except (OSError, IndexError) as e:
-            print(f"Warning: Could not read energy from {log_file}: {e}")
-
-    return energies
+    return get_energy(n_conformers, is_solvated=True)
 
 
 if __name__ == "__main__":

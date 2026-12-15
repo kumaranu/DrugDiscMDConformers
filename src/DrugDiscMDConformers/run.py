@@ -8,33 +8,42 @@ import sys
 from multiprocessing import Pool
 
 
-def optimize_conformer(conformer_idx: str) -> None:
+def optimize_conformer(args: tuple[str, bool]) -> None:
     """Run xtb optimization for a single conformer.
 
     Args:
-        conformer_idx: Formatted conformer index (e.g., "0001").
+        args: Tuple of (conformer_idx, is_solvated).
+              conformer_idx: Formatted conformer index (e.g., "0001").
+              is_solvated: Whether to run solvated optimization.
 
     Raises:
         subprocess.CalledProcessError: If xtb optimization fails.
     """
-    os.chdir(f"conf_{conformer_idx}")
+    conformer_idx, is_solvated = args
+    prefix = "sol_conf_" if is_solvated else "conf_"
+
+    os.chdir(f"{prefix}{conformer_idx}")
     try:
-        subprocess.run(
-            f"xtb conf_{conformer_idx}.xyz --opt -P 1 --gfn 2 > conf_{conformer_idx}.log",
-            shell=True,
-            check=True,
-        )
+        if is_solvated:
+            cmd = f"xtb conf_{conformer_idx}.xyz --ohess -P 1 --gfn 2 --alpb water > conf_{conformer_idx}.log"
+        else:
+            cmd = f"xtb conf_{conformer_idx}.xyz --opt -P 1 --gfn 2 > conf_{conformer_idx}.log"
+
+        subprocess.run(cmd, shell=True, check=True)
     finally:
         os.chdir("../../../")
 
 
-def run_optimization(num1: int, num2: int, num_processes: int = 46) -> None:
+def run_optimization(
+    num1: int, num2: int, num_processes: int = 46, is_solvated: bool = False
+) -> None:
     """Run optimization calculations for a batch of conformers.
 
     Args:
         num1: Starting conformer index (inclusive).
         num2: Ending conformer index (exclusive).
         num_processes: Number of parallel processes to use.
+        is_solvated: Whether to run solvated optimization.
 
     Raises:
         FileNotFoundError: If molecular_files directory not found.
@@ -50,10 +59,12 @@ def run_optimization(num1: int, num2: int, num_processes: int = 46) -> None:
         # Create list of conformer indices formatted as 4-digit strings
         conformer_indices: list[str] = [f"{i:04d}" for i in range(num1, num2)]
 
-        # Run optimizations in parallel using 46 processes
-        # (48 cores - 2 for headroom on computing machine)
+        # Pair each index with solvation flag
+        tasks = [(idx, is_solvated) for idx in conformer_indices]
+
+        # Run optimizations in parallel
         with Pool(num_processes) as pool:
-            pool.map(optimize_conformer, conformer_indices)
+            pool.map(optimize_conformer, tasks)
     finally:
         # Return to original directory
         os.chdir("../../../")
@@ -61,11 +72,12 @@ def run_optimization(num1: int, num2: int, num_processes: int = 46) -> None:
 
 if __name__ == "__main__":
     if len(sys.argv) < 3:
-        print("Usage: python run.py <start_idx> <end_idx> [num_processes]")
+        print("Usage: python run.py <start_idx> <end_idx> [num_processes] [solvated]")
         sys.exit(1)
 
     start_idx = int(sys.argv[1])
     end_idx = int(sys.argv[2])
     num_procs = int(sys.argv[3]) if len(sys.argv) > 3 else 46
+    is_sol = len(sys.argv) > 4 and sys.argv[4].lower() in ("true", "1", "yes")
 
-    run_optimization(start_idx, end_idx, num_procs)
+    run_optimization(start_idx, end_idx, num_procs, is_sol)
