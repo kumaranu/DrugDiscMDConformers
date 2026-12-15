@@ -8,13 +8,11 @@ nav:
       - Quick Start: getting_started/quickstart.md
       - Installation: installation/install.md
   - Guides:
-      - Configuration: guides/configuration.md
       - SLURM Job Scheduling: guides/slurm.md
   - API Reference: reference/
   - About:
       - Contributing: contributing.md
       - License: license.md
-      - Changelog: changelog.md
 
 repo_url: https://github.com/kumaranu/DrugDiscMDConformers/
 edit_uri: blob/main/docs/
