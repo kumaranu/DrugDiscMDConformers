@@ -1,7 +1,7 @@
 site_name: DrugDiscMDConformers
-site_author: YourName
+site_author: Anup Kumar
 site_description: >-
-  This is the DrugDiscMDConformers package!
+  A Python package for generating molecular conformers using SMILES for drug discovery applications.
 nav:
   - Home: index.md
   - Code Documentation: reference/ # keep me!
@@ -64,9 +64,6 @@ plugins:
       default_handler: python
       handlers:
         python:
-          import:
-            - https://docs.python.org/3/objects.inv
-            - https://numpy.org/doc/stable/objects.inv
           options:
             docstring_style: numpy
             docstring_section_style: list

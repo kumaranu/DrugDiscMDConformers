@@ -20,4 +20,3 @@ conda activate docking-rdock
 cd ..
 python sol_run.py XX YY
 cd -
-

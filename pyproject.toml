@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "DrugDiscMDConformers"
-description="A Python package description goes here."
+description = "A Python package for generating molecular conformers using SMILES for drug discovery applications."
 version = "0.0.1"
 readme = "README.md"
 license = { text = "BSD-3" }
-authors = [{ name = "YourName", email = "YourName@email.com" }]
-keywords = ["MyKeyword1", "MyKeyword2"]
+authors = [{ name = "Anup Kumar", email = "anup.kumar@example.com" }]
+keywords = ["drug-discovery", "molecular-conformers", "chemistry", "SMILES"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
@@ -18,14 +18,13 @@ classifiers = [
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
-    "Intended Audience :: Science/Research",
     "Topic :: Scientific/Engineering",
     "Operating System :: Microsoft :: Windows",
     "Operating System :: Unix",
     "Operating System :: MacOS",
 ]
-requires-python = ">=3.9, <3.13"
-dependencies = ["numpy"]
+requires-python = ">=3.9"
+dependencies = ["numpy", "rdkit", "openbabel"]
 
 [project.optional-dependencies]
 dev = ["pytest>=7.4.0", "pytest-cov>=3.0.0", "ruff>=0.0.285"]
@@ -126,7 +125,7 @@ lint.ignore = [
   "ISC001",   # single-line-implicit-string-concatenation
   "PERF203",  # try-except-in-loop
   "PLR",    # Design related pylint codes
-  "PT004",  # Fixture does not return anything
+  "PT001",  # pytest-fixture-incorrect-parentheses-style (stylistic, not functional)
   "PT011",  # pytest.raises
   "PT012",  # pytest.raises
   "RET505", # Unnecessary `elif` after `return`
@@ -144,6 +143,12 @@ extend-include = ["*.ipynb"]
 [tool.ruff.lint.per-file-ignores]
 "__init__.py" = ["F401"]
 "tests/**" = ["ANN", "ARG", "D", "E402", "PTH", "S101"]
+"src/DrugDiscMDConformers/run.py" = ["PTH", "T201"]
+"src/DrugDiscMDConformers/sol_run.py" = ["PTH", "T201"]
+"src/DrugDiscMDConformers/workflow.py" = ["PTH", "T201", "B904"]
+"src/DrugDiscMDConformers/getEnergy.py" = ["PTH", "T201"]
+"src/DrugDiscMDConformers/getEnergy_sol.py" = ["PTH", "T201"]
+"src/DrugDiscMDConformers/crest_conformers.py" = ["PTH", "T201"]
 
 [tool.docformatter]
 pre-summary-newline = true
