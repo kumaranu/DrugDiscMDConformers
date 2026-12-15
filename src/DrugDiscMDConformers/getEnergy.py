@@ -1,4 +1,4 @@
-"""Extract energies from non-solvated xtb calculations."""
+"""Extract energies from xtb calculations."""
 
 from __future__ import annotations
 
@@ -8,11 +8,13 @@ import sys
 from pathlib import Path
 
 
-def get_energy(n_conformers: int) -> list[str]:
-    """Extract energies from non-solvated conformer log files.
+def get_energy(n_conformers: int, is_solvated: bool = False) -> list[str]:
+    """Extract energies from conformer log files.
 
     Args:
         n_conformers: Number of conformers to process.
+        is_solvated: If True, extract from solvated conformers (sol_conf_*).
+                    If False, extract from regular conformers (conf_*).
 
     Returns:
         List of "conformer_id energy" strings.
@@ -22,9 +24,10 @@ def get_energy(n_conformers: int) -> list[str]:
     """
     energies = []
     conformer_indices = [f"{i:04d}" for i in range(n_conformers)]
+    prefix = "sol_conf_" if is_solvated else "conf_"
 
     for num in conformer_indices:
-        log_file = Path(f"conf_{num}") / f"conf_{num}.log"
+        log_file = Path(f"{prefix}{num}") / f"conf_{num}.log"
         if not log_file.exists():
             continue
 
@@ -43,10 +46,11 @@ def get_energy(n_conformers: int) -> list[str]:
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print("Usage: python getEnergy.py <n_conformers>")
+        print("Usage: python getEnergy.py <n_conformers> [solvated]")
         sys.exit(1)
 
     n = int(sys.argv[1])
+    is_sol = len(sys.argv) > 2 and sys.argv[2].lower() in ("true", "1", "yes")
 
     # Navigate to the correct directory
     original_cwd = Path.cwd()
@@ -54,7 +58,7 @@ if __name__ == "__main__":
         os.chdir("molecular_files")
         os.chdir("rdkit_conformers")
 
-        energies = get_energy(n)
+        energies = get_energy(n, is_sol)
         for energy_line in energies:
             print(energy_line)
 

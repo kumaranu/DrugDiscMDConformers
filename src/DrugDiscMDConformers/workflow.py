@@ -14,7 +14,6 @@ from pathlib import Path
 
 from .confgen_rdkit import confgen
 from .getEnergy import get_energy
-from .getEnergy_sol import get_energy_sol
 
 
 def run_command(cmd: str, check: bool = True) -> int:
@@ -278,34 +277,33 @@ def extract_and_sort_energies(n_conformers: int) -> None:
     Args:
         n_conformers: Number of conformers to process.
     """
+
+    def _write_and_sort_energies(
+        output_file: str, sorted_output_file: str, energies: list[str]
+    ) -> None:
+        """Write energies to file and create a sorted version."""
+        with open(output_file, "w") as f:
+            for line in energies:
+                f.write(line + "\n")
+
+        with open(output_file) as f:
+            lines = f.readlines()
+        sorted_lines = sorted(lines, key=lambda x: float(x.split()[1]), reverse=True)
+        with open(sorted_output_file, "w") as f:
+            f.writelines(sorted_lines)
+
     mol_files_dir = Path("molecular_files")
     os.chdir(mol_files_dir)
 
-    # Extract energies from regular conformers
-    energies = get_energy(n_conformers)
-    with open("all_energies.txt", "w") as f:
-        for line in energies:
-            f.write(line + "\n")
+    # Extract and sort regular conformer energies
+    energies = get_energy(n_conformers, is_solvated=False)
+    _write_and_sort_energies("all_energies.txt", "sorted_energies.txt", energies)
 
-    # Sort by energy (second column, reverse order)
-    with open("all_energies.txt") as f:
-        lines = f.readlines()
-    sorted_lines = sorted(lines, key=lambda x: float(x.split()[1]), reverse=True)
-    with open("sorted_energies.txt", "w") as f:
-        f.writelines(sorted_lines)
-
-    # Extract energies from solvated conformers
-    energies_sol = get_energy_sol(n_conformers)
-    with open("all_energies_sol.txt", "w") as f:
-        for line in energies_sol:
-            f.write(line + "\n")
-
-    # Sort by energy
-    with open("all_energies_sol.txt") as f:
-        lines = f.readlines()
-    sorted_lines = sorted(lines, key=lambda x: float(x.split()[1]), reverse=True)
-    with open("sorted_sol_energies.txt", "w") as f:
-        f.writelines(sorted_lines)
+    # Extract and sort solvated conformer energies
+    energies_sol = get_energy(n_conformers, is_solvated=True)
+    _write_and_sort_energies(
+        "all_energies_sol.txt", "sorted_sol_energies.txt", energies_sol
+    )
 
     os.chdir("..")
 
