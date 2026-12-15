@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="Anup Kumar" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>run - DrugDiscMDConformers</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../assets/_mkdocstrings.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "run";
+        var mkdocs_page_input_path = "reference/DrugDiscMDConformers/run.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> DrugDiscMDConformers
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Getting Started</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/quickstart/">Quick Start</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../installation/install/">Installation</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Guides</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../guides/slurm/">SLURM Job Scheduling</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">API Reference</span></p>
+              <ul class="current">
+                  <li class="toctree-l1 current"><a class="reference internal current" >DrugDiscMDConformers</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../confgen_rdkit/">confgen_rdkit</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../config/">config</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../crest_conformers/">crest_conformers</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >examples</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../examples/sample/">sample</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../getEnergy/">getEnergy</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../getEnergy_sol/">getEnergy_sol</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../logging_config/">logging_config</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../main/">main</a>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" href="#">run</a>
+    <ul class="current">
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../sol_run/">sol_run</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../workflow/">workflow</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">About</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../contributing/">Contributing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../license/">License</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">DrugDiscMDConformers</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">API Reference</li>
+          <li class="breadcrumb-item">DrugDiscMDConformers</li>
+      <li class="breadcrumb-item active">run</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/kumaranu/DrugDiscMDConformers/blob/main/src/DrugDiscMDConformers/run.py" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div class="doc doc-object doc-module">
+
+
+
+<a id="DrugDiscMDConformers.run"></a>
+    <div class="doc doc-contents first">
+
+        <p>Run conformer optimizations in parallel.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="DrugDiscMDConformers.run.optimize_conformer" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">optimize_conformer</span>
+
+
+<a href="#DrugDiscMDConformers.run.optimize_conformer" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">optimize_conformer</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Run xtb optimization for a single conformer.</p>
+<p>Args:
+    args: Tuple of (conformer_idx, is_solvated).
+          conformer_idx: Formatted conformer index (e.g., "0001").
+          is_solvated: Whether to run solvated optimization.</p>
+<p>Raises:
+    subprocess.CalledProcessError: If xtb optimization fails.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>DrugDiscMDConformers/run.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-13">13</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-14">14</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-15">15</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-16">16</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-17">17</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-18">18</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-19">19</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-20">20</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-21">21</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-22">22</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-23">23</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-24">24</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-25">25</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-26">26</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-27">27</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-28">28</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-29">29</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-30">30</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-31">31</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-32">32</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-33">33</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-34">34</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-35">35</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-36">36</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-37">37</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-38">38</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-39">39</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-40">40</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-41">41</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-42">42</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-43">43</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-44">44</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-45">45</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-46">46</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-47">47</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-48">48</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-49">49</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-50">50</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-13"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-13" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-13"></a><span class="k">def</span><span class="w"> </span><span class="nf">optimize_conformer</span><span class="p">(</span><span class="n">args</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bool</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-14"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-14" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-14"></a><span class="w">    </span><span class="sd">"""Run xtb optimization for a single conformer.</span>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-15"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-15" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-15"></a>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-16"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-16" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-16"></a><span class="sd">    Args:</span>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-17"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-17" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-17"></a><span class="sd">        args: Tuple of (conformer_idx, is_solvated).</span>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-18"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-18" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-18"></a><span class="sd">              conformer_idx: Formatted conformer index (e.g., "0001").</span>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-19"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-19" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-19"></a><span class="sd">              is_solvated: Whether to run solvated optimization.</span>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-20"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-20" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-20"></a>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-21"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-21" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-21"></a><span class="sd">    Raises:</span>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-22"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-22" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-22"></a><span class="sd">        subprocess.CalledProcessError: If xtb optimization fails.</span>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-23"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-23" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-23"></a><span class="sd">    """</span>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-24"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-24" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-24"></a>    <span class="n">conformer_idx</span><span class="p">,</span> <span class="n">is_solvated</span> <span class="o">=</span> <span class="n">args</span>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-25"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-25" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-25"></a>    <span class="n">prefix</span> <span class="o">=</span> <span class="s2">"sol_conf_"</span> <span class="k">if</span> <span class="n">is_solvated</span> <span class="k">else</span> <span class="s2">"conf_"</span>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-26"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-26" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-26"></a>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-27"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-27" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-27"></a>    <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prefix</span><span class="si">}{</span><span class="n">conformer_idx</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-28"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-28" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-28"></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-29"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-29" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-29"></a>        <span class="n">log_file</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"conf_</span><span class="si">{</span><span class="n">conformer_idx</span><span class="si">}</span><span class="s2">.log"</span>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-30"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-30" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-30"></a>        <span class="n">xyz_file</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"conf_</span><span class="si">{</span><span class="n">conformer_idx</span><span class="si">}</span><span class="s2">.xyz"</span>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-31"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-31" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-31"></a>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-32"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-32" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-32"></a>        <span class="k">if</span> <span class="n">is_solvated</span><span class="p">:</span>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-33"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-33" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-33"></a>            <span class="n">cmd</span> <span class="o">=</span> <span class="p">[</span>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-34"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-34" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-34"></a>                <span class="s2">"xtb"</span><span class="p">,</span>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-35"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-35" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-35"></a>                <span class="n">xyz_file</span><span class="p">,</span>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-36"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-36" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-36"></a>                <span class="s2">"--ohess"</span><span class="p">,</span>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-37"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-37" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-37"></a>                <span class="s2">"-P"</span><span class="p">,</span>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-38"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-38" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-38"></a>                <span class="s2">"1"</span><span class="p">,</span>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-39"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-39" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-39"></a>                <span class="s2">"--gfn"</span><span class="p">,</span>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-40"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-40" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-40"></a>                <span class="s2">"2"</span><span class="p">,</span>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-41"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-41" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-41"></a>                <span class="s2">"--alpb"</span><span class="p">,</span>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-42"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-42" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-42"></a>                <span class="s2">"water"</span><span class="p">,</span>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-43"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-43" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-43"></a>            <span class="p">]</span>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-44"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-44" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-44"></a>        <span class="k">else</span><span class="p">:</span>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-45"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-45" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-45"></a>            <span class="n">cmd</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"xtb"</span><span class="p">,</span> <span class="n">xyz_file</span><span class="p">,</span> <span class="s2">"--opt"</span><span class="p">,</span> <span class="s2">"-P"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">,</span> <span class="s2">"--gfn"</span><span class="p">,</span> <span class="s2">"2"</span><span class="p">]</span>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-46"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-46" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-46"></a>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-47"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-47" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-47"></a>        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">log_file</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">log</span><span class="p">:</span>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-48"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-48" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-48"></a>            <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">stdout</span><span class="o">=</span><span class="n">log</span><span class="p">,</span> <span class="n">stderr</span><span class="o">=</span><span class="n">subprocess</span><span class="o">.</span><span class="n">STDOUT</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-49"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-49" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-49"></a>    <span class="k">finally</span><span class="p">:</span>
+</span><span id="DrugDiscMDConformers.run.optimize_conformer--source--__span-0-50"><a id="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-50" name="DrugDiscMDConformers.run.optimize_conformer--source--__codelineno-0-50"></a>        <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="s2">"../../../"</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="DrugDiscMDConformers.run.run_optimization" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">run_optimization</span>
+
+
+<a href="#DrugDiscMDConformers.run.run_optimization" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">run_optimization</span><span class="p">(</span><span class="n">num1</span><span class="p">,</span> <span class="n">num2</span><span class="p">,</span> <span class="n">num_processes</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">is_solvated</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Run optimization calculations for a batch of conformers.</p>
+<p>Args:
+    num1: Starting conformer index (inclusive).
+    num2: Ending conformer index (exclusive).
+    num_processes: Number of parallel processes to use.
+                  Defaults to DEFAULT_NUM_PROCESSES if not specified.
+    is_solvated: Whether to run solvated optimization.</p>
+<p>Raises:
+    FileNotFoundError: If molecular_files directory not found.
+    subprocess.CalledProcessError: If xtb optimization fails.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>DrugDiscMDConformers/run.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-53">53</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-54">54</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-55">55</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-56">56</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-57">57</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-58">58</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-59">59</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-60">60</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-61">61</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-62">62</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-63">63</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-64">64</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-65">65</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-66">66</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-67">67</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-68">68</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-69">69</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-70">70</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-71">71</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-72">72</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-73">73</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-74">74</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-75">75</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-76">76</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-77">77</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-78">78</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-79">79</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-80">80</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-81">81</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-82">82</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-83">83</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-84">84</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-85">85</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-86">86</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-87">87</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-88">88</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-89">89</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-90">90</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-91">91</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-92">92</a></span>
+<span class="normal"><a href="#DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-93">93</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-53"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-53" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-53"></a><span class="k">def</span><span class="w"> </span><span class="nf">run_optimization</span><span class="p">(</span>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-54"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-54" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-54"></a>    <span class="n">num1</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-55"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-55" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-55"></a>    <span class="n">num2</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-56"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-56" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-56"></a>    <span class="n">num_processes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-57"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-57" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-57"></a>    <span class="n">is_solvated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-58"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-58" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-58"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-59"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-59" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-59"></a><span class="w">    </span><span class="sd">"""Run optimization calculations for a batch of conformers.</span>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-60"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-60" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-60"></a>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-61"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-61" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-61"></a><span class="sd">    Args:</span>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-62"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-62" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-62"></a><span class="sd">        num1: Starting conformer index (inclusive).</span>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-63"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-63" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-63"></a><span class="sd">        num2: Ending conformer index (exclusive).</span>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-64"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-64" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-64"></a><span class="sd">        num_processes: Number of parallel processes to use.</span>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-65"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-65" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-65"></a><span class="sd">                      Defaults to DEFAULT_NUM_PROCESSES if not specified.</span>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-66"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-66" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-66"></a><span class="sd">        is_solvated: Whether to run solvated optimization.</span>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-67"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-67" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-67"></a>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-68"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-68" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-68"></a><span class="sd">    Raises:</span>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-69"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-69" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-69"></a><span class="sd">        FileNotFoundError: If molecular_files directory not found.</span>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-70"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-70" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-70"></a><span class="sd">        subprocess.CalledProcessError: If xtb optimization fails.</span>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-71"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-71" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-71"></a><span class="sd">    """</span>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-72"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-72" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-72"></a>    <span class="k">if</span> <span class="n">num_processes</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-73"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-73" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-73"></a>        <span class="n">num_processes</span> <span class="o">=</span> <span class="n">DEFAULT_NUM_PROCESSES</span>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-74"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-74" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-74"></a>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-75"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-75" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-75"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">MOLECULAR_FILES_DIR</span><span class="p">):</span>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-76"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-76" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-76"></a>        <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">MOLECULAR_FILES_DIR</span><span class="si">}</span><span class="s2"> directory not found"</span><span class="p">)</span>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-77"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-77" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-77"></a>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-78"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-78" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-78"></a>    <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">MOLECULAR_FILES_DIR</span><span class="p">)</span>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-79"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-79" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-79"></a>    <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">RDKIT_CONFORMERS_DIR</span><span class="p">)</span>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-80"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-80" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-80"></a>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-81"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-81" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-81"></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-82"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-82" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-82"></a>        <span class="c1"># Create list of conformer indices formatted as 4-digit strings</span>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-83"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-83" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-83"></a>        <span class="n">conformer_indices</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">04d</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num1</span><span class="p">,</span> <span class="n">num2</span><span class="p">)]</span>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-84"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-84" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-84"></a>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-85"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-85" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-85"></a>        <span class="c1"># Pair each index with solvation flag</span>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-86"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-86" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-86"></a>        <span class="n">tasks</span> <span class="o">=</span> <span class="p">[(</span><span class="n">idx</span><span class="p">,</span> <span class="n">is_solvated</span><span class="p">)</span> <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">conformer_indices</span><span class="p">]</span>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-87"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-87" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-87"></a>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-88"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-88" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-88"></a>        <span class="c1"># Run optimizations in parallel</span>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-89"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-89" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-89"></a>        <span class="k">with</span> <span class="n">Pool</span><span class="p">(</span><span class="n">num_processes</span><span class="p">)</span> <span class="k">as</span> <span class="n">pool</span><span class="p">:</span>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-90"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-90" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-90"></a>            <span class="n">pool</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">optimize_conformer</span><span class="p">,</span> <span class="n">tasks</span><span class="p">)</span>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-91"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-91" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-91"></a>    <span class="k">finally</span><span class="p">:</span>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-92"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-92" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-92"></a>        <span class="c1"># Return to original directory</span>
+</span><span id="DrugDiscMDConformers.run.run_optimization--source--__span-0-93"><a id="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-93" name="DrugDiscMDConformers.run.run_optimization--source--__codelineno-0-93"></a>        <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="s2">"../../../"</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../main/" class="btn btn-neutral float-left" title="main"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../sol_run/" class="btn btn-neutral float-right" title="sol_run">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/kumaranu/DrugDiscMDConformers/" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../main/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../sol_run/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

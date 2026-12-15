@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="Anup Kumar" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>SLURM Job Scheduling - DrugDiscMDConformers</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../assets/_mkdocstrings.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "SLURM Job Scheduling";
+        var mkdocs_page_input_path = "guides/slurm.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> DrugDiscMDConformers
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Getting Started</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../getting_started/quickstart/">Quick Start</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../installation/install/">Installation</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Guides</span></p>
+              <ul class="current">
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">SLURM Job Scheduling</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#overview">Overview</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#slurm-template-files">SLURM Template Files</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#runslurm-gas-phase-optimization">run.slurm - Gas-Phase Optimization</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#sol_runslurm-solvated-optimization">sol_run.slurm - Solvated Optimization</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#placeholders">Placeholders</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#submitting-jobs">Submitting Jobs</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#customizing-slurm-parameters">Customizing SLURM Parameters</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#monitoring-jobs">Monitoring Jobs</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#troubleshooting">Troubleshooting</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#jobs-fail-to-submit">Jobs fail to submit</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#jobs-fail-during-execution">Jobs fail during execution</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#see-also">See Also</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">API Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >DrugDiscMDConformers</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/DrugDiscMDConformers/confgen_rdkit/">confgen_rdkit</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/DrugDiscMDConformers/config/">config</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/DrugDiscMDConformers/crest_conformers/">crest_conformers</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >examples</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../reference/DrugDiscMDConformers/examples/sample/">sample</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/DrugDiscMDConformers/getEnergy/">getEnergy</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/DrugDiscMDConformers/getEnergy_sol/">getEnergy_sol</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/DrugDiscMDConformers/logging_config/">logging_config</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/DrugDiscMDConformers/main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/DrugDiscMDConformers/run/">run</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/DrugDiscMDConformers/sol_run/">sol_run</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../reference/DrugDiscMDConformers/workflow/">workflow</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">About</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../contributing/">Contributing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../license/">License</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">DrugDiscMDConformers</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Guides</li>
+      <li class="breadcrumb-item active">SLURM Job Scheduling</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/kumaranu/DrugDiscMDConformers/blob/main/docs/guides/slurm.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="slurm-job-scheduling">SLURM Job Scheduling<a class="headerlink" href="#slurm-job-scheduling" title="Permanent link">&para;</a></h1>
+<p>This guide explains how to use SLURM for large-scale conformer optimization.</p>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p>For large numbers of conformers, use SLURM to submit batch jobs. The package automates job creation.</p>
+<h2 id="slurm-template-files">SLURM Template Files<a class="headerlink" href="#slurm-template-files" title="Permanent link">&para;</a></h2>
+<p>Create two template files in your working directory:</p>
+<h3 id="runslurm-gas-phase-optimization">run.slurm - Gas-Phase Optimization<a class="headerlink" href="#runslurm-gas-phase-optimization" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="ch">#!/bin/bash</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1">#SBATCH --job-name=crest_run</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1">#SBATCH --ntasks=1</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1">#SBATCH --cpus-per-task=4</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1">#SBATCH --time=01:00:00</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="c1">#SBATCH --mem=4G</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nb">cd</span><span class="w"> </span>molecular_files/rdkit_conformers
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>python<span class="w"> </span>run.py<span class="w"> </span>START_IDX<span class="w"> </span>END_IDX<span class="w"> </span><span class="m">4</span>
+</span></code></pre></div>
+<h3 id="sol_runslurm-solvated-optimization">sol_run.slurm - Solvated Optimization<a class="headerlink" href="#sol_runslurm-solvated-optimization" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="ch">#!/bin/bash</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1">#SBATCH --job-name=crest_sol_run</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1">#SBATCH --ntasks=1</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1">#SBATCH --cpus-per-task=4</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="c1">#SBATCH --time=02:00:00</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="c1">#SBATCH --mem=8G</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="nb">cd</span><span class="w"> </span>molecular_files/rdkit_conformers
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>python<span class="w"> </span>sol_run.py<span class="w"> </span>START_IDX<span class="w"> </span>END_IDX<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="nb">true</span>
+</span></code></pre></div>
+<h2 id="placeholders">Placeholders<a class="headerlink" href="#placeholders" title="Permanent link">&para;</a></h2>
+<p>The package replaces these automatically:</p>
+<ul>
+<li><code>START_IDX</code> - Starting conformer index</li>
+<li><code>END_IDX</code> - Ending conformer index</li>
+</ul>
+<p>Example with 1000 conformers and batch_size=500:
+- First job: START_IDX=0, END_IDX=500
+- Second job: START_IDX=500, END_IDX=1000</p>
+<h2 id="submitting-jobs">Submitting Jobs<a class="headerlink" href="#submitting-jobs" title="Permanent link">&para;</a></h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">DrugDiscMDConformers.workflow</span><span class="w"> </span><span class="kn">import</span> <span class="n">submit_slurm_jobs</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># Submit jobs</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">submit_slurm_jobs</span><span class="p">(</span><span class="n">n_conformers</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="c1"># Custom batch size</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">submit_slurm_jobs</span><span class="p">(</span><span class="n">n_conformers</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">250</span><span class="p">)</span>
+</span></code></pre></div>
+<p>This creates <code>dirSlurms/</code> with SLURM scripts and submits them.</p>
+<h2 id="customizing-slurm-parameters">Customizing SLURM Parameters<a class="headerlink" href="#customizing-slurm-parameters" title="Permanent link">&para;</a></h2>
+<p>Edit the template files for your cluster:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="ch">#!/bin/bash</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="c1">#SBATCH --job-name=crest_opt</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="c1">#SBATCH --partition=gpu          # Different queue</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="c1">#SBATCH --ntasks=1</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="c1">#SBATCH --cpus-per-task=8        # More cores</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="c1">#SBATCH --time=04:00:00          # Longer time</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="c1">#SBATCH --mem=16G                # More memory</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="c1">#SBATCH --account=my_account     # Billing account</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="nb">cd</span><span class="w"> </span>molecular_files/rdkit_conformers
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>python<span class="w"> </span>run.py<span class="w"> </span>START_IDX<span class="w"> </span>END_IDX<span class="w"> </span><span class="m">8</span>
+</span></code></pre></div>
+<h2 id="monitoring-jobs">Monitoring Jobs<a class="headerlink" href="#monitoring-jobs" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># View your jobs</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>squeue<span class="w"> </span>-u<span class="w"> </span><span class="nv">$USER</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1"># Check job details</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>sacct<span class="w"> </span>--format<span class="o">=</span><span class="s2">"JobID,JobName,State,ExitCode"</span><span class="w"> </span>--user<span class="o">=</span><span class="nv">$USER</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="c1"># Cancel a job</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>scancel<span class="w"> </span>&lt;job_id&gt;
+</span></code></pre></div>
+<h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
+<h3 id="jobs-fail-to-submit">Jobs fail to submit<a class="headerlink" href="#jobs-fail-to-submit" title="Permanent link">&para;</a></h3>
+<p>Check:
+1. SLURM is available: <code>sinfo</code>
+2. Template files exist and are readable
+3. You're in the correct working directory</p>
+<h3 id="jobs-fail-during-execution">Jobs fail during execution<a class="headerlink" href="#jobs-fail-during-execution" title="Permanent link">&para;</a></h3>
+<p>Check job logs:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>cat<span class="w"> </span>dirSlurms/slurm-*.out
+</span></code></pre></div>
+<p>Common issues:
+- Python module not in PATH - add <code>module load python</code> to template
+- RDKit/xtb not available - add <code>module load rdkit xtb</code> to template
+- Insufficient memory - increase <code>--mem</code>
+- Timeout - increase <code>--time</code></p>
+<h2 id="see-also">See Also<a class="headerlink" href="#see-also" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../../getting_started/quickstart/">Quick Start Guide</a></li>
+<li><a href="https://slurm.schedmd.com/documentation.html">SLURM Documentation</a></li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../../installation/install/" class="btn btn-neutral float-left" title="Installation"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../reference/DrugDiscMDConformers/confgen_rdkit/" class="btn btn-neutral float-right" title="confgen_rdkit">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/kumaranu/DrugDiscMDConformers/" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../../installation/install/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../../reference/DrugDiscMDConformers/confgen_rdkit/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
