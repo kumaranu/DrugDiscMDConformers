@@ -6,6 +6,7 @@ and analyzing molecular conformers using RDKit, xtb, and CREST tools.
 
 from __future__ import annotations
 
+import logging
 import os
 import shutil
 import subprocess
@@ -13,14 +14,27 @@ import sys
 from pathlib import Path
 
 from .confgen_rdkit import confgen
+from .config import (
+    DEFAULT_CONFORMERS_FILE,
+    DEFAULT_NUM_CONFORMERS,
+    MMFF_THEORY,
+    MOLECULAR_FILES_DIR,
+    RDKIT_CONFORMERS_DIR,
+    SLURM_BATCH_SIZE,
+    SLURM_DIR,
+    SLURM_END_MARKER,
+    SLURM_START_MARKER,
+)
 from .getEnergy import get_energy
 
+logger = logging.getLogger(__name__)
 
-def run_command(cmd: str, check: bool = True) -> int:
-    """Execute a shell command.
+
+def run_command(cmd: list[str], check: bool = True) -> int:
+    """Execute a command.
 
     Args:
-        cmd: Command string to execute.
+        cmd: Command as list of arguments.
         check: Whether to raise exception on non-zero exit code.
 
     Returns:
@@ -29,7 +43,7 @@ def run_command(cmd: str, check: bool = True) -> int:
     Raises:
         subprocess.CalledProcessError: If check=True and command fails.
     """
-    result = subprocess.run(cmd, shell=True, check=False)
+    result = subprocess.run(cmd, check=False)
     if check and result.returncode != 0:
         raise subprocess.CalledProcessError(result.returncode, cmd)
     return result.returncode
@@ -46,8 +60,8 @@ def activate_conda_env() -> None:
 
 def main_workflow(
     protein_code: str,
-    conformers_file: str = "configurations_rdkit.sdf",
-    n_conformers: int = 10000,
+    conformers_file: str | None = None,
+    n_conformers: int | None = None,
 ) -> None:
     """Run the complete molecular conformer workflow.
 
@@ -61,29 +75,37 @@ def main_workflow(
     Args:
         protein_code: PDB code of the protein (e.g., "4x61").
         conformers_file: Name of the conformers file to generate.
+                        Defaults to DEFAULT_CONFORMERS_FILE if not specified.
         n_conformers: Number of conformers to generate.
+                     Defaults to DEFAULT_NUM_CONFORMERS if not specified.
 
     Raises:
         FileNotFoundError: If required files are not found.
         subprocess.CalledProcessError: If any subprocess fails.
     """
-    # Step 1: Activate conda environment and generate conformers
-    # Using direct Python function instead of subprocess
-    # First need to read SMILES from file
+    if conformers_file is None:
+        conformers_file = DEFAULT_CONFORMERS_FILE
+    if n_conformers is None:
+        n_conformers = DEFAULT_NUM_CONFORMERS
+
+    logger.info("Starting conformer generation workflow for protein: %s", protein_code)
+
+    # Step 1: Generate conformers
     smiles_file = Path(f"{protein_code.upper()}.smi")
     if not smiles_file.exists():
         raise FileNotFoundError(f"SMILES file not found: {smiles_file}")
 
     with open(smiles_file) as f:
-        smiles = f.read().strip().split()[0]  # Get first token as SMILES
+        smiles = f.read().strip().split()[0]
 
-    confgen(smiles, conformers_file, n_conformers, mmTheory="MMFF94s")
+    logger.info("Generating %d conformers using RDKit", n_conformers)
+    confgen(smiles, conformers_file, n_conformers, mmTheory=MMFF_THEORY)
 
-    # Step 2: Organize files into molecular_files directory structure
-    mol_files_dir = Path("molecular_files")
+    # Step 2: Organize files
+    mol_files_dir = Path(MOLECULAR_FILES_DIR)
     mol_files_dir.mkdir(exist_ok=True)
 
-    # Move files to molecular_files directory
+    logger.info("Organizing files into %s directory", MOLECULAR_FILES_DIR)
     files_to_move = [
         (f"{protein_code.upper()}.smi", mol_files_dir / f"{protein_code.upper()}.smi"),
         (
@@ -91,7 +113,7 @@ def main_workflow(
             mol_files_dir / f"{protein_code}_clean.pdb",
         ),
         ("configurations_rdkit.xyz", mol_files_dir / "configurations_rdkit.xyz"),
-        ("configurations_rdkit.sdf", mol_files_dir / "configurations_rdkit.sdf"),
+        (conformers_file, mol_files_dir / conformers_file),
     ]
 
     for src, dst in files_to_move:
@@ -100,11 +122,12 @@ def main_workflow(
             shutil.move(str(src_path), str(dst))
 
     # Step 3: Create rdkit_conformers directory and split conformers
-    rdkit_dir = mol_files_dir / "rdkit_conformers"
+    rdkit_dir = mol_files_dir / RDKIT_CONFORMERS_DIR
     rdkit_dir.mkdir(exist_ok=True)
 
+    logger.info("Splitting conformers into individual directories")
     split_conformers(
-        mol_files_dir / "configurations_rdkit.sdf",
+        mol_files_dir / conformers_file,
         mol_files_dir / "configurations_rdkit.xyz",
         rdkit_dir,
         n_conformers,
@@ -112,11 +135,13 @@ def main_workflow(
 
     # Step 4: Submit SLURM jobs (if available)
     try:
+        logger.info("Submitting SLURM batch jobs")
         submit_slurm_jobs(n_conformers)
     except FileNotFoundError:
-        print("Warning: SLURM not available, skipping job submission")
+        logger.warning("SLURM not available, skipping job submission")
 
     # Step 5: Extract and sort energies
+    logger.info("Extracting and sorting energies")
     extract_and_sort_energies(n_conformers)
 
 
@@ -214,21 +239,24 @@ def split_xyz_file(
             f.writelines(conformer_lines)
 
 
-def submit_slurm_jobs(n_conformers: int) -> None:
+def submit_slurm_jobs(n_conformers: int, batch_size: int | None = None) -> None:
     """Submit SLURM jobs for conformer optimizations.
 
     This function creates batch jobs for energy calculations using
-    the SLURM job scheduler. Jobs are submitted in batches of 500
-    conformers each.
+    the SLURM job scheduler. Jobs are submitted in batches.
 
     Args:
         n_conformers: Total number of conformers to process.
+        batch_size: Number of conformers per batch. Defaults to SLURM_BATCH_SIZE.
 
     Raises:
         FileNotFoundError: If SLURM job template files not found.
         subprocess.CalledProcessError: If sbatch command fails.
     """
-    slurm_dir = Path("dirSlurms")
+    if batch_size is None:
+        batch_size = SLURM_BATCH_SIZE
+
+    slurm_dir = Path(SLURM_DIR)
     if slurm_dir.exists():
         shutil.rmtree(slurm_dir)
     slurm_dir.mkdir()
@@ -240,13 +268,15 @@ def submit_slurm_jobs(n_conformers: int) -> None:
         raise FileNotFoundError("SLURM template files not found")
 
     i = 0
-    j = 500
+    j = batch_size
     while j <= n_conformers:
         # Create regular run SLURM job
         run_job_file = slurm_dir / f"run{i}.slurm"
         with open(run_template) as f:
             content = f.read()
-        content = content.replace("XX", str(i)).replace("YY", str(j))
+        content = content.replace(SLURM_START_MARKER, str(i)).replace(
+            SLURM_END_MARKER, str(j)
+        )
         with open(run_job_file, "w") as f:
             f.write(content)
 
@@ -254,7 +284,9 @@ def submit_slurm_jobs(n_conformers: int) -> None:
         sol_run_job_file = slurm_dir / f"sol_run{i}.slurm"
         with open(sol_run_template) as f:
             content = f.read()
-        content = content.replace("XX", str(i)).replace("YY", str(j))
+        content = content.replace(SLURM_START_MARKER, str(i)).replace(
+            SLURM_END_MARKER, str(j)
+        )
         with open(sol_run_job_file, "w") as f:
             f.write(content)
 
@@ -265,10 +297,10 @@ def submit_slurm_jobs(n_conformers: int) -> None:
             run_command(f"sbatch sol_run{i}.slurm", check=False)
             os.chdir("..")
         except Exception as e:
-            print(f"Warning: Could not submit SLURM jobs: {e}")
+            logger.warning("Could not submit SLURM jobs: %s", e)
 
         i = j
-        j += 500
+        j += batch_size
 
 
 def extract_and_sort_energies(n_conformers: int) -> None:
@@ -292,31 +324,37 @@ def extract_and_sort_energies(n_conformers: int) -> None:
         with open(sorted_output_file, "w") as f:
             f.writelines(sorted_lines)
 
-    mol_files_dir = Path("molecular_files")
+    mol_files_dir = Path(MOLECULAR_FILES_DIR)
     os.chdir(mol_files_dir)
 
-    # Extract and sort regular conformer energies
-    energies = get_energy(n_conformers, is_solvated=False)
-    _write_and_sort_energies("all_energies.txt", "sorted_energies.txt", energies)
+    try:
+        # Extract and sort regular conformer energies
+        energies = get_energy(n_conformers, is_solvated=False)
+        _write_and_sort_energies("all_energies.txt", "sorted_energies.txt", energies)
 
-    # Extract and sort solvated conformer energies
-    energies_sol = get_energy(n_conformers, is_solvated=True)
-    _write_and_sort_energies(
-        "all_energies_sol.txt", "sorted_sol_energies.txt", energies_sol
-    )
-
-    os.chdir("..")
+        # Extract and sort solvated conformer energies
+        energies_sol = get_energy(n_conformers, is_solvated=True)
+        _write_and_sort_energies(
+            "all_energies_sol.txt", "sorted_sol_energies.txt", energies_sol
+        )
+    finally:
+        os.chdir("..")
 
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print(
+        logger.error(
             "Usage: python -m workflow <protein_code> [conformers_file] [n_conformers]"
         )
         sys.exit(1)
 
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    )
+
     protein_code = sys.argv[1]
-    conformers_file = sys.argv[2] if len(sys.argv) > 2 else "configurations_rdkit.sdf"
-    n_conformers = int(sys.argv[3]) if len(sys.argv) > 3 else 10000
+    conformers_file = sys.argv[2] if len(sys.argv) > 2 else None
+    n_conformers = int(sys.argv[3]) if len(sys.argv) > 3 else None
 
     main_workflow(protein_code, conformers_file, n_conformers)

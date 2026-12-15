@@ -6,12 +6,14 @@ import os
 import subprocess
 from pathlib import Path
 
+from .config import CREST_THREADS_DEFAULT, CREST_THREADS_SOLVATED
+
 
 def optimize_and_sample_conformers(
     input_xyz: Path | str,
     output_dir: Path | str | None = None,
     is_solvated: bool = False,
-    num_threads: int = 16,
+    num_threads: int | None = None,
 ) -> str:
     """Optimize molecular geometry and sample conformers using CREST.
 
@@ -23,7 +25,8 @@ def optimize_and_sample_conformers(
         input_xyz: Path to input XYZ file.
         output_dir: Optional output directory (defaults to input file's directory).
         is_solvated: If True, run solvated calculations with water model.
-        num_threads: Number of threads for CREST (default 16, use 8 for solvated).
+        num_threads: Number of threads for CREST. Defaults to CREST_THREADS_DEFAULT
+                    for gas phase or CREST_THREADS_SOLVATED for solvated.
 
     Returns:
         Path to the output directory.
@@ -43,6 +46,10 @@ def optimize_and_sample_conformers(
         output_dir = Path(output_dir)
         output_dir.mkdir(parents=True, exist_ok=True)
 
+    # Set default thread count if not specified
+    if num_threads is None:
+        num_threads = CREST_THREADS_SOLVATED if is_solvated else CREST_THREADS_DEFAULT
+
     # Store original directory
     original_dir = Path.cwd()
 
@@ -56,13 +63,32 @@ def optimize_and_sample_conformers(
 
         # Step 1: Optimize geometry with xtb
         if is_solvated:
-            opt_cmd = f"xtb {input_path.name} --ohess -P 1 --gfn 2 > {log_file}"
+            opt_cmd = [
+                "xtb",
+                str(input_path.name),
+                "--ohess",
+                "-P",
+                "1",
+                "--gfn",
+                "2",
+            ]
         else:
-            opt_cmd = f"xtb {input_path.name} --opt -P 1 --gfn 2 > {log_file}"
+            opt_cmd = [
+                "xtb",
+                str(input_path.name),
+                "--opt",
+                "-P",
+                "1",
+                "--gfn",
+                "2",
+            ]
 
-        result = subprocess.run(opt_cmd, shell=True, check=False)
+        with open(log_file, "w") as log:
+            result = subprocess.run(
+                opt_cmd, stdout=log, stderr=subprocess.STDOUT, check=False
+            )
         if result.returncode != 0:
-            raise subprocess.CalledProcessError(result.returncode, opt_cmd)
+            raise subprocess.CalledProcessError(result.returncode, " ".join(opt_cmd))
 
         # Extract final structure from log
         if not log_file.exists():
@@ -72,15 +98,27 @@ def optimize_and_sample_conformers(
 
         # Step 2: Run CREST conformer sampling
         if is_solvated:
-            crest_cmd = (
-                f"crest {optimized_xyz.name} -gfn2 --alpb water -T {num_threads}"
-            )
+            crest_cmd = [
+                "crest",
+                str(optimized_xyz.name),
+                "-gfn2",
+                "--alpb",
+                "water",
+                "-T",
+                str(num_threads),
+            ]
         else:
-            crest_cmd = f"crest {optimized_xyz.name} -gfn2 -T {num_threads}"
+            crest_cmd = [
+                "crest",
+                str(optimized_xyz.name),
+                "-gfn2",
+                "-T",
+                str(num_threads),
+            ]
 
-        result = subprocess.run(crest_cmd, shell=True, check=False)
+        result = subprocess.run(crest_cmd, check=False)
         if result.returncode != 0:
-            raise subprocess.CalledProcessError(result.returncode, crest_cmd)
+            raise subprocess.CalledProcessError(result.returncode, " ".join(crest_cmd))
 
         return str(output_dir)
 
@@ -142,6 +180,5 @@ if __name__ == "__main__":
     input_file = sys.argv[1]
     is_solvated = "--solvated" in sys.argv
 
-    num_threads = 8 if is_solvated else 16
     output = optimize_and_sample_conformers(input_file, is_solvated=is_solvated)
     print(f"Conformer sampling completed in: {output}")

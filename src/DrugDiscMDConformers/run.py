@@ -7,6 +7,8 @@ import subprocess
 import sys
 from multiprocessing import Pool
 
+from .config import DEFAULT_NUM_PROCESSES, MOLECULAR_FILES_DIR, RDKIT_CONFORMERS_DIR
+
 
 def optimize_conformer(args: tuple[str, bool]) -> None:
     """Run xtb optimization for a single conformer.
@@ -24,18 +26,35 @@ def optimize_conformer(args: tuple[str, bool]) -> None:
 
     os.chdir(f"{prefix}{conformer_idx}")
     try:
-        if is_solvated:
-            cmd = f"xtb conf_{conformer_idx}.xyz --ohess -P 1 --gfn 2 --alpb water > conf_{conformer_idx}.log"
-        else:
-            cmd = f"xtb conf_{conformer_idx}.xyz --opt -P 1 --gfn 2 > conf_{conformer_idx}.log"
+        log_file = f"conf_{conformer_idx}.log"
+        xyz_file = f"conf_{conformer_idx}.xyz"
 
-        subprocess.run(cmd, shell=True, check=True)
+        if is_solvated:
+            cmd = [
+                "xtb",
+                xyz_file,
+                "--ohess",
+                "-P",
+                "1",
+                "--gfn",
+                "2",
+                "--alpb",
+                "water",
+            ]
+        else:
+            cmd = ["xtb", xyz_file, "--opt", "-P", "1", "--gfn", "2"]
+
+        with open(log_file, "w") as log:
+            subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, check=True)
     finally:
         os.chdir("../../../")
 
 
 def run_optimization(
-    num1: int, num2: int, num_processes: int = 46, is_solvated: bool = False
+    num1: int,
+    num2: int,
+    num_processes: int | None = None,
+    is_solvated: bool = False,
 ) -> None:
     """Run optimization calculations for a batch of conformers.
 
@@ -43,17 +62,21 @@ def run_optimization(
         num1: Starting conformer index (inclusive).
         num2: Ending conformer index (exclusive).
         num_processes: Number of parallel processes to use.
+                      Defaults to DEFAULT_NUM_PROCESSES if not specified.
         is_solvated: Whether to run solvated optimization.
 
     Raises:
         FileNotFoundError: If molecular_files directory not found.
         subprocess.CalledProcessError: If xtb optimization fails.
     """
-    if not os.path.isdir("molecular_files"):
-        raise FileNotFoundError("molecular_files directory not found")
+    if num_processes is None:
+        num_processes = DEFAULT_NUM_PROCESSES
 
-    os.chdir("molecular_files")
-    os.chdir("rdkit_conformers")
+    if not os.path.isdir(MOLECULAR_FILES_DIR):
+        raise FileNotFoundError(f"{MOLECULAR_FILES_DIR} directory not found")
+
+    os.chdir(MOLECULAR_FILES_DIR)
+    os.chdir(RDKIT_CONFORMERS_DIR)
 
     try:
         # Create list of conformer indices formatted as 4-digit strings
@@ -77,7 +100,7 @@ if __name__ == "__main__":
 
     start_idx = int(sys.argv[1])
     end_idx = int(sys.argv[2])
-    num_procs = int(sys.argv[3]) if len(sys.argv) > 3 else 46
+    num_procs = int(sys.argv[3]) if len(sys.argv) > 3 else None
     is_sol = len(sys.argv) > 4 and sys.argv[4].lower() in ("true", "1", "yes")
 
     run_optimization(start_idx, end_idx, num_procs, is_sol)

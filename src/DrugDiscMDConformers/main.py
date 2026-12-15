@@ -1,5 +1,12 @@
+"""Main script for processing protein-ligand complexes and generating conformers.
+
+This script fetches PDB data, separates protein/ligand structures, converts
+the ligand to SMILES format, and generates molecular conformers using RDKit.
+"""
+
 from __future__ import annotations
 
+import logging
 import sys
 from pathlib import Path
 
@@ -7,56 +14,131 @@ import confgen_rdkit
 from openbabel import openbabel
 from pymol import cmd
 
-###############################################################################################
-#                                                                                             #
-# This script fetches the pdb data for the protein using the protein code '4x61'.             #
-# It also separate the protein from the ligand file for 3XV and saves them in the pdb format. #
-# Ligand is converted to SMILES format and the python module called confgen.py is used to     #
-# generate the conformers. Finally, the conformers are saved into one xyz file.               #
-#                                                                                             #
-###############################################################################################
+logger = logging.getLogger(__name__)
 
-# Fetch the protein + ligand file in pymol
-cmd.fetch(sys.argv[1])
 
-# Get sub-structures of the ligand and the protein indepedently
-cmd.select(name="Prot", selection="polymer.protein")
-cmd.select(name="Lig", selection="resn 3XV")
-cmd.save(filename="4x61_clean.pdb", format="pdb", selection="Prot")
-cmd.save(filename="3XV.pdb", format="pdb", selection="Lig")
-cmd.delete("all")
+def process_protein_ligand(
+    protein_code: str,
+    ligand_code: str,
+    output_sdf: str,
+    num_conformers: int,
+) -> None:
+    """Process protein-ligand complex and generate conformers.
 
-# Storing the ligand file with hydrogens for the bound geometry energy calculation
-cmd.load("3XV.pdb", "ligandFile")
-cmd.h_add()
-cmd.save("3XV_H.pdb")
-cmd.delete("all")
+    This function performs the following steps:
+    1. Fetches PDB data for the protein using PyMOL
+    2. Separates protein and ligand structures
+    3. Converts ligand to SMILES format
+    4. Generates molecular conformers using RDKit
+    5. Converts conformers to XYZ format for xtb calculations
 
-# Converting the ligand format to SMILES
-conv = openbabel.OBConversion()
-conv.OpenInAndOutFiles("3XV.pdb", "3XV.smi")
-conv.SetInAndOutFormats("pdb", "smi")
-conv.Convert()
-conv.CloseOutFile()
+    Args:
+        protein_code: PDB code for the protein (e.g., "4x61").
+        ligand_code: 3-letter residue code for the ligand (e.g., "3XV").
+        output_sdf: Output filename for conformers (e.g., "configurations_rdkit.sdf").
+        num_conformers: Number of conformers to generate.
 
-# Convert the ligand pdb format into xyz format for xtb
-conv1 = openbabel.OBConversion()
-conv1.OpenInAndOutFiles("3XV_H.pdb", "3XV_H.xyz")
-conv1.SetInAndOutFormats("pdb", "xyz")
-conv1.Convert()
-conv1.CloseOutFile()
+    Raises:
+        FileNotFoundError: If intermediate files cannot be created.
+        ValueError: If SMILES extraction fails.
+        IOError: If file operations fail.
+    """
+    if num_conformers < 1:
+        raise ValueError("num_conformers must be at least 1")
 
-# Generating conformers through the module confgen_rdkit.py present in the current directory
-with Path("3XV.smi").open() as f:
-    smiles = f.readlines()
-    smiles = smiles[0].split()[0]
-outputFile = sys.argv[2]
-numconf = int(sys.argv[3])
-confgen_rdkit.confgen(smiles, outputFile, numconf, mmTheory="MMFF94s")
+    pdb_file = f"{protein_code}_clean.pdb"
+    ligand_pdb = f"{ligand_code}.pdb"
+    ligand_pdb_h = f"{ligand_code}_H.pdb"
+    ligand_smi = f"{ligand_code}.smi"
 
-# Converting from sdf to xyz for xtb calculations
-conv = openbabel.OBConversion()
-conv.OpenInAndOutFiles("configurations_rdkit.sdf", "configurations_rdkit.xyz")
-conv.SetInAndOutFormats("sdf", "xyz")
-conv.Convert()
-conv.CloseOutFile()
+    try:
+        logger.info("Fetching protein structure: %s", protein_code)
+        cmd.fetch(protein_code)
+
+        logger.info("Extracting protein and ligand structures")
+        cmd.select(name="Prot", selection="polymer.protein")
+        cmd.select(name="Lig", selection=f"resn {ligand_code}")
+        cmd.save(filename=pdb_file, format="pdb", selection="Prot")
+        cmd.save(filename=ligand_pdb, format="pdb", selection="Lig")
+        cmd.delete("all")
+
+        logger.info("Adding hydrogens to ligand")
+        cmd.load(ligand_pdb, "ligandFile")
+        cmd.h_add()
+        cmd.save(ligand_pdb_h)
+        cmd.delete("all")
+
+        logger.info("Converting ligand to SMILES format")
+        conv = openbabel.OBConversion()
+        conv.OpenInAndOutFiles(ligand_pdb, ligand_smi)
+        conv.SetInAndOutFormats("pdb", "smi")
+        conv.Convert()
+        conv.CloseOutFile()
+
+        logger.info("Converting ligand to XYZ format")
+        conv = openbabel.OBConversion()
+        conv.OpenInAndOutFiles(ligand_pdb_h, f"{ligand_code}_H.xyz")
+        conv.SetInAndOutFormats("pdb", "xyz")
+        conv.Convert()
+        conv.CloseOutFile()
+
+        logger.info("Generating conformers")
+        smi_file = Path(ligand_smi)
+        if not smi_file.exists():
+            raise FileNotFoundError(f"SMILES file not created: {ligand_smi}")
+
+        with smi_file.open() as f:
+            smiles = f.readlines()
+            if not smiles:
+                raise ValueError(f"Empty SMILES file: {ligand_smi}")
+            smiles = smiles[0].split()[0]
+
+        confgen_rdkit.confgen(smiles, output_sdf, num_conformers, mmTheory="MMFF94s")
+
+        logger.info("Converting conformers to XYZ format")
+        conv = openbabel.OBConversion()
+        conv.OpenInAndOutFiles(output_sdf, output_sdf.replace(".sdf", ".xyz"))
+        conv.SetInAndOutFormats("sdf", "xyz")
+        conv.Convert()
+        conv.CloseOutFile()
+
+        logger.info("Conformer generation completed successfully")
+
+    except Exception as e:
+        logger.error("Error during conformer generation: %s", str(e))
+        raise
+
+
+def main() -> None:
+    """Main entry point for the script."""
+    if len(sys.argv) < 4:
+        logger.error(
+            "Usage: python main.py <protein_code> <output_sdf> <num_conformers> "
+            "[ligand_code]"
+        )
+        logger.error("Example: python main.py 4x61 configurations_rdkit.sdf 1000 3XV")
+        sys.exit(1)
+
+    try:
+        protein_code = sys.argv[1]
+        output_sdf = sys.argv[2]
+        num_conformers = int(sys.argv[3])
+        ligand_code = sys.argv[4] if len(sys.argv) > 4 else "3XV"
+
+        logging.basicConfig(
+            level=logging.INFO,
+            format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+        )
+
+        process_protein_ligand(protein_code, ligand_code, output_sdf, num_conformers)
+
+    except (IndexError, ValueError) as e:
+        logger.error("Error: Invalid arguments - %s", e)
+        sys.exit(1)
+    except Exception as e:
+        logger.error("Error: %s", e)
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
