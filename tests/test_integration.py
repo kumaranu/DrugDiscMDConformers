@@ -146,12 +146,17 @@ more output
         self, mock_run, sample_xyz_file, temp_dir
     ):
         """Test successful optimization and sampling."""
-        mock_run.return_value = Mock(returncode=0)
 
-        # Create a fake log file that the function expects
-        (temp_dir / "test.log").write_text(
-            "some output\nfinal structure\n" + "\n".join(["C 0 0 0"] * 55)
-        )
+        def mock_subprocess(cmd, stdout=None, stderr=None, check=False):
+            # Write to the log file when subprocess is called
+            if stdout and hasattr(stdout, "name"):
+                log_path = Path(stdout.name)
+                log_path.write_text(
+                    "some output\nfinal structure\n" + "\n".join(["C 0 0 0"] * 55)
+                )
+            return Mock(returncode=0)
+
+        mock_run.side_effect = mock_subprocess
 
         output = optimize_and_sample_conformers(
             sample_xyz_file, output_dir=temp_dir, is_solvated=False
@@ -171,21 +176,28 @@ more output
     @patch("subprocess.run")
     def test_optimize_and_sample_solvated(self, mock_run, sample_xyz_file, temp_dir):
         """Test solvated conformer generation."""
-        mock_run.return_value = Mock(returncode=0)
 
-        (temp_dir / "test.log").write_text(
-            "some output\nfinal structure\n" + "\n".join(["C 0 0 0"] * 55)
-        )
+        def mock_subprocess(cmd, stdout=None, stderr=None, check=False):
+            # Write to the log file when subprocess is called
+            if stdout and hasattr(stdout, "name"):
+                log_path = Path(stdout.name)
+                log_path.write_text(
+                    "some output\nfinal structure\n" + "\n".join(["C 0 0 0"] * 55)
+                )
+            return Mock(returncode=0)
+
+        mock_run.side_effect = mock_subprocess
 
         optimize_and_sample_conformers(
             sample_xyz_file, output_dir=temp_dir, is_solvated=True, num_threads=8
         )
 
         # Check that calls included solvated flags
-        calls = [str(call) for call in mock_run.call_args_list]
-        # Should contain calls with --alpb water and --ohess
-        assert any("--ohess" in str(call) for call in calls)
-        assert any("--alpb water" in str(call) for call in calls)
+        calls = mock_run.call_args_list
+        # Should contain calls with --alpb and water arguments
+        assert any("--ohess" in call[0][0] for call in calls)
+        assert any("--alpb" in call[0][0] for call in calls)
+        assert any("water" in call[0][0] for call in calls)
 
     def test_optimize_and_sample_creates_output_dir(self, sample_xyz_file, temp_dir):
         """Test that output directory is created if it doesn't exist."""
@@ -193,13 +205,17 @@ more output
         assert not output_dir.exists()
 
         with patch("subprocess.run") as mock_run:
-            mock_run.return_value = Mock(returncode=0)
-            (temp_dir / "new_output" / "nested" / "test.log").parent.mkdir(
-                parents=True, exist_ok=True
-            )
-            (temp_dir / "new_output" / "nested" / "test.log").write_text(
-                "final structure\n" + "\n".join(["C 0 0 0"] * 55)
-            )
+
+            def mock_subprocess(cmd, stdout=None, stderr=None, check=False):
+                # Write to the log file when subprocess is called
+                if stdout and hasattr(stdout, "name"):
+                    log_path = Path(stdout.name)
+                    log_path.write_text(
+                        "final structure\n" + "\n".join(["C 0 0 0"] * 55)
+                    )
+                return Mock(returncode=0)
+
+            mock_run.side_effect = mock_subprocess
             optimize_and_sample_conformers(sample_xyz_file, output_dir=output_dir)
 
         assert output_dir.exists()
@@ -386,11 +402,17 @@ M  END
 
     @patch("subprocess.run")
     def test_submit_slurm_jobs_placeholder_substitution(self, mock_run, temp_dir):
-        """Test that XX and YY placeholders are correctly substituted."""
+        """Test that START_IDX and END_IDX placeholders are correctly substituted."""
+        from DrugDiscMDConformers.config import SLURM_END_MARKER, SLURM_START_MARKER
+
         run_template = temp_dir / "run.slurm"
         sol_template = temp_dir / "sol_run.slurm"
-        run_template.write_text("python run.py XX YY\n")
-        sol_template.write_text("python sol_run.py XX YY\n")
+        run_template.write_text(
+            f"python run.py {SLURM_START_MARKER} {SLURM_END_MARKER}\n"
+        )
+        sol_template.write_text(
+            f"python sol_run.py {SLURM_START_MARKER} {SLURM_END_MARKER}\n"
+        )
 
         mock_run.return_value = Mock(returncode=0)
         original_cwd = Path.cwd()
@@ -405,8 +427,8 @@ M  END
             if run_job.exists():
                 content = run_job.read_text()
                 # Verify placeholders were substituted
-                assert "XX" not in content
-                assert "YY" not in content
+                assert SLURM_START_MARKER not in content
+                assert SLURM_END_MARKER not in content
                 assert "0" in content
                 assert "500" in content
 
