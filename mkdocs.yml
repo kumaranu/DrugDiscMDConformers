@@ -4,11 +4,17 @@ site_description: >-
   A Python package for generating molecular conformers using SMILES for drug discovery applications.
 nav:
   - Home: index.md
-  - Code Documentation: reference/ # keep me!
+  - Getting Started:
+      - Quick Start: getting_started/quickstart.md
+      - Installation: installation/install.md
+  - Guides:
+      - Configuration: guides/configuration.md
+      - SLURM Job Scheduling: guides/slurm.md
+  - API Reference: reference/
   - About:
-      - example_docs/about/changelog.md
-      - example_docs/about/conduct.md
-      - example_docs/about/license.md
+      - Contributing: contributing.md
+      - License: license.md
+      - Changelog: changelog.md
 
 repo_url: https://github.com/kumaranu/DrugDiscMDConformers/
 edit_uri: blob/main/docs/
