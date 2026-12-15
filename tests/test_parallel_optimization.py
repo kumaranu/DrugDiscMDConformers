@@ -136,10 +136,17 @@ class TestRunModule:
 
             # Get the indices passed to pool.map
             call_args = mock_pool_instance.map.call_args
-            indices = call_args[0][1]  # Second argument is the indices list
+            tasks = call_args[0][1]  # Second argument is the tasks list
 
-            # Verify indices are 4-digit formatted strings
-            assert indices == ["0100", "0101", "0102", "0103", "0104"]
+            # Verify tasks contain 4-digit formatted strings with solvation flag
+            expected_tasks = [
+                ("0100", False),
+                ("0101", False),
+                ("0102", False),
+                ("0103", False),
+                ("0104", False),
+            ]
+            assert tasks == expected_tasks
 
         finally:
             os.chdir(original_cwd)
@@ -202,7 +209,7 @@ class TestSolRunModule:
         assert "--alpb water" in expected_cmd
         assert "--gfn 2" in expected_cmd
 
-    @patch("DrugDiscMDConformers.sol_run.Pool")
+    @patch("DrugDiscMDConformers.run.Pool")
     def test_run_solvated_optimization_uses_pool(
         self, mock_pool_class, mock_molecular_structure
     ):
@@ -234,7 +241,7 @@ class TestSolRunModule:
         finally:
             os.chdir(original_cwd)
 
-    @patch("DrugDiscMDConformers.sol_run.Pool")
+    @patch("DrugDiscMDConformers.run.Pool")
     def test_run_solvated_optimization_conformer_indices(
         self, mock_pool_class, mock_molecular_structure
     ):
@@ -247,17 +254,24 @@ class TestSolRunModule:
             os.chdir(mock_molecular_structure.parent.parent)
             run_solvated_optimization(500, 505)
 
-            # Get the indices passed to pool.map
+            # Get the tasks passed to pool.map
             call_args = mock_pool_instance.map.call_args
-            indices = call_args[0][1]
+            tasks = call_args[0][1]
 
-            # Verify indices are 4-digit formatted strings
-            assert indices == ["0500", "0501", "0502", "0503", "0504"]
+            # Verify tasks contain 4-digit formatted strings with solvation flag=True
+            expected_tasks = [
+                ("0500", True),
+                ("0501", True),
+                ("0502", True),
+                ("0503", True),
+                ("0504", True),
+            ]
+            assert tasks == expected_tasks
 
         finally:
             os.chdir(original_cwd)
 
-    @patch("DrugDiscMDConformers.sol_run.Pool")
+    @patch("DrugDiscMDConformers.run.Pool")
     def test_run_solvated_optimization_custom_process_count(
         self, mock_pool_class, mock_molecular_structure
     ):
@@ -276,7 +290,7 @@ class TestSolRunModule:
         finally:
             os.chdir(original_cwd)
 
-    @patch("DrugDiscMDConformers.sol_run.Pool")
+    @patch("DrugDiscMDConformers.run.Pool")
     def test_run_solvated_optimization_large_batch(
         self, mock_pool_class, mock_molecular_structure
     ):
@@ -308,17 +322,14 @@ class TestParallelOptimizationIntegration:
         with tempfile.TemporaryDirectory() as tmpdir:
             yield Path(tmpdir)
 
-    @patch("DrugDiscMDConformers.sol_run.Pool")
     @patch("DrugDiscMDConformers.run.Pool")
-    def test_regular_and_solvated_optimization_workflow(
-        self, mock_run_pool_class, mock_sol_pool_class
-    ):
+    def test_regular_and_solvated_optimization_workflow(self, mock_pool_class):
         """Test workflow running both regular and solvated optimizations."""
         # This test verifies that both optimization functions use Pool
         # We test them separately to avoid directory state issues
-        mock_run_pool_instance = Mock()
-        mock_run_pool_class.return_value.__enter__.return_value = mock_run_pool_instance
-        mock_run_pool_instance.map = Mock()
+        mock_pool_instance = Mock()
+        mock_pool_class.return_value.__enter__.return_value = mock_pool_instance
+        mock_pool_instance.map = Mock()
 
         # Test regular optimization call structure
         # (Actual directory operations tested in unit tests)
@@ -328,6 +339,7 @@ class TestParallelOptimizationIntegration:
         assert "num1" in sig.parameters
         assert "num2" in sig.parameters
         assert "num_processes" in sig.parameters
+        assert "is_solvated" in sig.parameters
 
     @patch("DrugDiscMDConformers.run.Pool")
     def test_batched_optimization_workflow(self, mock_pool_class):
