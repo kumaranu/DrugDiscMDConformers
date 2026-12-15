@@ -143,6 +143,12 @@ extend-include = ["*.ipynb"]
 [tool.ruff.lint.per-file-ignores]
 "__init__.py" = ["F401"]
 "tests/**" = ["ANN", "ARG", "D", "E402", "PTH", "S101"]
+"src/DrugDiscMDConformers/run.py" = ["PTH", "T201"]
+"src/DrugDiscMDConformers/sol_run.py" = ["PTH", "T201"]
+"src/DrugDiscMDConformers/workflow.py" = ["PTH", "T201", "B904"]
+"src/DrugDiscMDConformers/getEnergy.py" = ["PTH", "T201"]
+"src/DrugDiscMDConformers/getEnergy_sol.py" = ["PTH", "T201"]
+"src/DrugDiscMDConformers/crest_conformers.py" = ["PTH", "T201"]
 
 [tool.docformatter]
 pre-summary-newline = true
