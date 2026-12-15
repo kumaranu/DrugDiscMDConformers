@@ -1,7 +1,7 @@
+from __future__ import annotations
+
 import os
-import sys
 from multiprocessing import Pool
-from typing import List
 
 
 def e2(i: str) -> None:
@@ -13,9 +13,9 @@ def e2(i: str) -> None:
     Returns:
         None
     """
-    os.chdir(f'sol_conf_{i}')
-    os.system(f'xtb conf_{i}.xyz --ohess -P 1 --gfn 2 --alpb water > conf_{i}.log')
-    os.chdir('../../../')
+    os.chdir(f"sol_conf_{i}")
+    os.system(f"xtb conf_{i}.xyz --ohess -P 1 --gfn 2 --alpb water > conf_{i}.log")
+    os.chdir("../../../")
 
 
 def run_solvated_optimization(num1: int, num2: int) -> None:
@@ -28,13 +28,13 @@ def run_solvated_optimization(num1: int, num2: int) -> None:
     Returns:
         None
     """
-    if __name__ == '__main__':
-        os.chdir('molecular_files')
-        os.chdir('rdkit_conformers')
-        v: List[str] = ["%.4d" % i for i in range(num1, num2)]
+    if __name__ == "__main__":
+        os.chdir("molecular_files")
+        os.chdir("rdkit_conformers")
+        v: list[str] = [f"{i:04d}" for i in range(num1, num2)]
 
         # Generating a pool of parallel processes
         with Pool(46) as p:  # Using 46 processes due to the limit of 48 cores on the computing machine
             p.map(e2, v)
-        os.chdir('../../../')
-        os.chdir('../../../')
+        os.chdir("../../../")
+        os.chdir("../../../")

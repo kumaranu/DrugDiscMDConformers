@@ -1,4 +1,7 @@
-import os, sys
+from __future__ import annotations
+
+import os
+import sys
 from multiprocessing import Pool
 
 ##############################################
@@ -17,17 +20,17 @@ def e1(i):
     # This function runs optimization calculation for the i-th conformer #
     #                                                                    #
     ######################################################################
-    os.chdir('conf_' + i)
-    os.system('xtb conf_' + i + '.xyz --opt -P 1 --gfn 2 > conf_' + i + '.log')
-    os.chdir('../../../')
+    os.chdir(f"conf_{i}")
+    os.system(f"xtb conf_{i}.xyz --opt -P 1 --gfn 2 > conf_{i}.log")
+    os.chdir("../../../")
 
-if __name__ == '__main__':
-    os.chdir('molecular_files')
-    os.chdir('rdkit_conformers')
-    v = ["%.4d" % i for i in range(num1, num2)]
+if __name__ == "__main__":
+    os.chdir("molecular_files")
+    os.chdir("rdkit_conformers")
+    v = [f"{i:04d}" for i in range(num1, num2)]
     #Generating a pool of 46 parallel processes below due to the limit of 48 cores on the computing machine used
     with Pool(46) as p:
         p.map(e1, v)
-    os.chdir('../../../')
-    os.chdir('../../../')
+    os.chdir("../../../")
+    os.chdir("../../../")
 
